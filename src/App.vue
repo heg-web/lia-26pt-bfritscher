@@ -1,11 +1,20 @@
-<script setup></script>
+<script setup>
+function handleClick() {
+    alert("Button clicked!");
+}
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 offset-md-3">
+                <h1>LIA</h1>
+                <button class="btn btn-primary" @click="handleClick">
+                    Click me <i class="fas fa-cake-candles"></i>
+                </button>
+            </div>
+        </div>
+    </div>
 </template>
 
 <style scoped></style>
