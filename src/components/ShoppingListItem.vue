@@ -1,11 +1,13 @@
 <script setup>
+import QuantityInput from './QuantityInput.vue';
+
 defineProps(["item"]);
-const emit = defineEmits(["toggle-checked"])
+const emit = defineEmits(["toggle-checked", "change"])
 </script>
 
 <template>
     <li :class="{'completed': item.isChecked}">
-        <label> <input type="checkbox" @input="emit('toggle-checked')" /> {{ item.quantity }} x {{ item.name }} </label>
+        <label> <input type="checkbox" @input="emit('toggle-checked')" /> <quantity-input :modelValue="item.quantity" @update:modelValue="$emit('change', $event)"></quantity-input> x {{ item.name }} </label>
     </li>
 </template>
 

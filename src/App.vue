@@ -54,6 +54,16 @@ function addProduct() {
     newProduct.name = "";
     quantity.value = 1;
 }
+
+function handleQuantityChange(item , value) {
+  if (value <= 0) {
+    const index = state.products.findIndex((el) => el.id === item.id);
+    if (index !== -1) {
+      state.products.splice(index, 1);
+    }
+  }
+  item.quantity = value;
+}
 </script>
 
 <template>
@@ -78,13 +88,24 @@ function addProduct() {
                 </div>
 
                 <ul class="m-0">
-                    <shopping-list-item v-for="el in activeProducts" :key="el.id" :item="el" @toggle-checked="el.isChecked = !el.isChecked"></shopping-list-item>
+                    <shopping-list-item
+                        v-for="el in activeProducts"
+                        :key="el.id"
+                        :item="el"
+                        @toggle-checked="el.isChecked = !el.isChecked"
+                        @change="handleQuantityChange(el, $event)"
+                    ></shopping-list-item>
                 </ul>
                 <ul class="m-0">
-                    <shopping-list-item v-for="el in completedProducts" :key="el.id" :item="el" @toggle-checked="el.isChecked = !el.isChecked"></shopping-list-item>
+                    <shopping-list-item
+                        v-for="el in completedProducts"
+                        :key="el.id"
+                        :item="el"
+                        @toggle-checked="el.isChecked = !el.isChecked"
+                        @change="handleQuantityChange(el, $event)"
+                    ></shopping-list-item>
                 </ul>
             </div>
         </div>
     </div>
 </template>
-
