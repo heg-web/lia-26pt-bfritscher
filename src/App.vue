@@ -38,12 +38,9 @@ onMounted(() => {
     // state.products.push(...load())
 });
 
-watch(
-    state,
-    () => {
-        save();
-    }
-);
+watch(state, () => {
+    save();
+});
 
 function changeBy(amount) {
     quantity.value += amount;
@@ -91,12 +88,16 @@ function addProduct() {
 
                 <ul class="m-0">
                     <li v-for="el in activeProducts" :key="el.id">
-                        <input type="checkbox" v-model="el.isChecked" /> {{ el.quantity }} x {{ el.name }}
+                        <label>
+                            <input type="checkbox" v-model="el.isChecked" /> {{ el.quantity }} x {{ el.name }}
+                        </label>
                     </li>
                 </ul>
                 <ul class="m-0">
                     <li v-for="el in completedProducts" :key="el.id" class="completed">
-                        <input type="checkbox" v-model="el.isChecked" /> {{ el.quantity }} x {{ el.name }}
+                        <label>
+                            <input type="checkbox" v-model="el.isChecked" /> {{ el.quantity }} x {{ el.name }}
+                        </label>
                     </li>
                 </ul>
             </div>
