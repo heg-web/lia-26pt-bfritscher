@@ -40,8 +40,15 @@ function addProduct() {
                 <!-- <input type="text" v-bind:value="newProduct.name" v-on:input="newProduct.name = $event.target.value" /> -->
                 <input type="text" v-model="newProduct.name" placeholder="Nom produit" />
 
-                <button class="btn btn-primary" @click="addProduct">Ajouter</button>
+                <button class="btn btn-primary" @click="addProduct" :disabled="newProduct.name === ''  || quantity <= 0">Ajouter</button>
 
+                  <div v-if="products.length === 0" class="card text-center mt-3">
+                    <div class="card-body py-4">
+                      <i class="fas fa-box-open fa-3x text-secondary mb-3"></i>
+                      <h5 class="card-title">Aucun article</h5>
+                      <p class="card-text text-secondary mb-0">Ajoutez un article pour commencer votre liste.</p>
+                    </div>
+                  </div>
                 <ul>
                   <li v-for="el in products" :key="el.id">{{ el.quantity}} x {{ el.name }}</li>
                 </ul>
