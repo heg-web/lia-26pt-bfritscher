@@ -1,20 +1,47 @@
 <script setup>
 
-import { ref, reactive } from "vue";
+import { ref, reactive, watch, onMounted } from "vue";
+
+const STORAGE_KEY = 'vue-labo-products-key';
+
+function save() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state.products));
+}
+
+function load() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY))
+  } catch(e) {
+    return [];
+  }
+}
+
 
 const quantity = ref(1);
 
 const newProduct = reactive({
     name: "",
 });
-const products = reactive([]);
+const state = reactive({
+  products: []
+});
+
+onMounted(() => {
+  state.products = load();
+  // state.products.push(...load())
+})
+
+watch(() => state.products, () => {
+  save();
+},
+)
 
 function changeBy(amount) {
     quantity.value += amount;
 }
 
 function addProduct() {
-  products.push({
+  state.products.push({
     id: crypto.randomUUID(),
     name: newProduct.name,
     quantity: quantity.value
@@ -42,7 +69,7 @@ function addProduct() {
 
                 <button class="btn btn-primary" @click="addProduct" :disabled="newProduct.name === ''  || quantity <= 0">Ajouter</button>
 
-                  <div v-if="products.length === 0" class="card text-center mt-3">
+                  <div v-if="state.products.length === 0" class="card text-center mt-3">
                     <div class="card-body py-4">
                       <i class="fas fa-box-open fa-3x text-secondary mb-3"></i>
                       <h5 class="card-title">Aucun article</h5>
@@ -50,7 +77,7 @@ function addProduct() {
                     </div>
                   </div>
                 <ul>
-                  <li v-for="el in products" :key="el.id">{{ el.quantity}} x {{ el.name }}</li>
+                  <li v-for="el in state.products" :key="el.id">{{ el.quantity}} x {{ el.name }}</li>
                 </ul>
             </div>
         </div>
