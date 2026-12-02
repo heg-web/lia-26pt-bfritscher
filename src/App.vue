@@ -106,7 +106,7 @@ function addProduct() {
 </template>
 
 <style scoped>
-.completed {
+.completed label {
     text-decoration: line-through;
 }
 </style>
