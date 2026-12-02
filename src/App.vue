@@ -1,4 +1,5 @@
 <script setup>
+import ShoppingListItem from "./components/ShoppingListItem.vue";
 import { ref, reactive, watch, onMounted, computed } from "vue";
 
 const STORAGE_KEY = "vue-labo-products-key";
@@ -87,26 +88,13 @@ function addProduct() {
                 </div>
 
                 <ul class="m-0">
-                    <li v-for="el in activeProducts" :key="el.id">
-                        <label>
-                            <input type="checkbox" v-model="el.isChecked" /> {{ el.quantity }} x {{ el.name }}
-                        </label>
-                    </li>
+                    <shopping-list-item v-for="el in activeProducts" :key="el.id" :item="el" @toggle-checked="el.isChecked = !el.isChecked"></shopping-list-item>
                 </ul>
                 <ul class="m-0">
-                    <li v-for="el in completedProducts" :key="el.id" class="completed">
-                        <label>
-                            <input type="checkbox" v-model="el.isChecked" /> {{ el.quantity }} x {{ el.name }}
-                        </label>
-                    </li>
+                    <shopping-list-item v-for="el in completedProducts" :key="el.id" :item="el" @toggle-checked="el.isChecked = !el.isChecked"></shopping-list-item>
                 </ul>
             </div>
         </div>
     </div>
 </template>
 
-<style scoped>
-.completed label {
-    text-decoration: line-through;
-}
-</style>
