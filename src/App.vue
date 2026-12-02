@@ -1,5 +1,6 @@
 <script setup>
 import ShoppingListItem from "./components/ShoppingListItem.vue";
+import QuantityInput from "./components/QuantityInput.vue";
 import { ref, reactive, watch, onMounted, computed } from "vue";
 
 const STORAGE_KEY = "vue-labo-products-key";
@@ -43,10 +44,6 @@ watch(state, () => {
     save();
 });
 
-function changeBy(amount) {
-    quantity.value += amount;
-}
-
 function addProduct() {
     state.products.push({
         id: crypto.randomUUID(),
@@ -64,14 +61,7 @@ function addProduct() {
         <div class="row">
             <div class="col-md-6 offset-md-3">
                 <h1>LIA</h1>
-                <button class="btn btn-primary" v-on:click="changeBy(-1)">
-                    <i class="fas fa-minus"></i>
-                </button>
-                <span class="mx-2">{{ quantity }}</span>
-                <button class="btn btn-primary" @click="changeBy(1)">
-                    <i class="fas fa-plus"></i>
-                </button>
-
+                <quantity-input v-model="quantity" :quanity="quantity"></quantity-input>
                 <!-- <input type="text" v-bind:value="newProduct.name" v-on:input="newProduct.name = $event.target.value" /> -->
                 <input type="text" v-model="newProduct.name" placeholder="Nom produit" />
 
