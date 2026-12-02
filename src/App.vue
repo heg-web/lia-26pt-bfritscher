@@ -1,11 +1,26 @@
 <script setup>
 
-import { ref } from "vue";
+import { ref, reactive } from "vue";
 
-const quantity = ref(0);
+const quantity = ref(1);
+
+const newProduct = reactive({
+    name: "",
+});
+const products = reactive([]);
 
 function changeBy(amount) {
     quantity.value += amount;
+}
+
+function addProduct() {
+  products.push({
+    id: crypto.randomUUID(),
+    name: newProduct.name,
+    quantity: quantity.value
+  });
+  newProduct.name = "";
+  quantity.value = 1;
 }
 </script>
 
@@ -21,6 +36,15 @@ function changeBy(amount) {
                 <button class="btn btn-primary" @click="changeBy(1)">
                   <i class="fas fa-plus"></i>
                 </button>
+
+                <!-- <input type="text" v-bind:value="newProduct.name" v-on:input="newProduct.name = $event.target.value" /> -->
+                <input type="text" v-model="newProduct.name" placeholder="Nom produit" />
+
+                <button class="btn btn-primary" @click="addProduct">Ajouter</button>
+
+                <ul>
+                  <li v-for="el in products" :key="el.id">{{ el.quantity}} x {{ el.name }}</li>
+                </ul>
             </div>
         </div>
     </div>
