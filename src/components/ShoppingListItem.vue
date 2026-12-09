@@ -8,6 +8,7 @@ const emit = defineEmits(["toggle-checked", "change"])
 <template>
     <li :class="{'completed': item.isChecked}">
         <label> <input type="checkbox" @input="emit('toggle-checked')" /> <quantity-input :modelValue="item.quantity" @update:modelValue="$emit('change', $event)"></quantity-input> x {{ item.name }} </label>
+        <router-link :to="`/item/${item.id}`">Details</router-link>
     </li>
 </template>
 
