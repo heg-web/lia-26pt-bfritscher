@@ -8,7 +8,7 @@ export function save(products) {
 
 export function load() {
     try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
     } catch (e) {
         return [];
     }
