@@ -2,49 +2,19 @@
 <script setup>
 import ShoppingListItem from "@/components/ShoppingListItem.vue";
 import QuantityInput from "@/components/QuantityInput.vue";
+import { state } from "@/services/state.js";
+import { ref, reactive, computed } from "vue";
 
-import { ref, reactive, watch, onMounted, computed } from "vue";
 
-const STORAGE_KEY = "vue-labo-products-key";
-
-function save() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.products));
-}
-
-function load() {
-    try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY));
-    } catch (e) {
-        return [];
-    }
-}
 
 const quantity = ref(1);
 
 const newProduct = reactive({
     name: ""
 });
-const state = reactive({
-    products: []
-});
 
 const completedProducts = computed(() => state.products.filter((p) => p.isChecked));
 const activeProducts = computed(() => state.products.filter((p) => !p.isChecked));
-
-onMounted(() => {
-    const loadedProducts = load();
-    for (const product of loadedProducts) {
-        if (Object.prototype.hasOwnProperty.call(product, "isChecked") === false) {
-            product.isChecked = false;
-        }
-    }
-    state.products = loadedProducts;
-    // state.products.push(...load())
-});
-
-watch(state, () => {
-    save();
-});
 
 function addProduct() {
     state.products.push({
